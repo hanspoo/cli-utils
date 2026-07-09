@@ -1,0 +1,35 @@
+#!/bin/bash
+
+
+help() {
+	cat <<EOF
+modify:
+Recursive modification of files in place recursively, very dangerous.
+
+Usage:
+rsed SED_REPLACE_PATTERN DIR1 [ DIR2 ... ]
+
+Example
+rsed "s/Hate people/Love/g" /tmp/dir1 /tmp/dir2
+
+EOF
+}
+
+if [ "$#" -lt 2 ]
+then
+	help
+	exit 1
+fi 
+
+if [ ! -d "$2" ]
+then
+	echo "Can't access folder $2"
+	exit 2
+fi 
+
+SED_PATTERN=$1
+shift
+
+find $@ -type d \( -path ./node_modules -o -path ./.git \) -prune -o -type f -exec sed -i "$SED_PATTERN" "{}" \;
+
+
